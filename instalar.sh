@@ -59,8 +59,9 @@ fi
 conectado && echo "GitHub: conectado" || { falhou "github"; echo "Sem acesso ao GitHub, não dá para continuar."; exit 1; }
 
 passo "6/8 Baixando o projeto"
-if [ -d "$REPO/.git" ]; then git -C "$REPO" pull -q --ff-only || falhou "git pull"
-else git clone -q github-palavra:om4ths/biblia-videos.git "$REPO" || falhou "git clone"; fi
+if [ -d "$REPO/.git" ]; then git -C "$REPO" config remote.origin.fetch "+refs/heads/main:refs/remotes/origin/main"; git -C "$REPO" pull -q --ff-only || falhou "git pull"
+else git clone -q --single-branch -b main github-palavra:om4ths/biblia-videos.git "$REPO" || falhou "git clone"; fi
+git -C "$REPO" config remote.origin.fetch "+refs/heads/main:refs/remotes/origin/main"   # só o ramo principal (o ramo "modelos" é grande)
 git -C "$REPO" config user.name "Servidor Palavra Animada"
 git -C "$REPO" config user.email "servidor@palavra-animada.local"
 cd "$REPO/motor" && npm ci --silent >/dev/null 2>&1 || npm install --silent >/dev/null || falhou "npm"
