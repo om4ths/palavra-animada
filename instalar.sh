@@ -16,7 +16,7 @@ echo "usuário: $(whoami)  arquitetura: $(uname -m)  sistema: $(. /etc/os-releas
 
 passo "2/8 Programas do sistema (git, ffmpeg, python)"
 sudo apt-get update -qq
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git curl ffmpeg python3-venv python3-pip python3-numpy python3-scipy ca-certificates >/dev/null || falhou "apt"
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git curl cron ffmpeg python3-venv python3-pip python3-numpy python3-scipy ca-certificates >/dev/null || falhou "apt"
 ffmpeg -version | head -1
 
 passo "3/8 Node.js"
